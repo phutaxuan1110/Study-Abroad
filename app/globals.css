@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nav-h: 64px;
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #f6f5f2;
+  color: #12142b;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    outline: 3px solid #3b41c9;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  [data-mono] {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em];
+  }
+}
+
+@layer utilities {
+  .app-min-h {
+    min-height: 100dvh;
+  }
+  .pad-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .pad-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  /* Bottom nav + safe area, so no CTA is ever hidden behind the nav bar. */
+  .page-bottom-space {
+    padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 24px);
+  }
+  .sticky-cta-offset {
+    bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .beam-ticks {
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 1px, transparent 1px 8px);
+  }
+  .ledger-leader {
+    background-image: radial-gradient(circle, #cfccc3 1px, transparent 1px);
+    background-size: 6px 6px;
+    background-repeat: repeat-x;
+    background-position: 0 center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
